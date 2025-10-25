@@ -125,13 +125,12 @@ class WC_MonCash_Payments
         if (is_admin()) {
             return $available_gateways;
         }
-        
-        // TODO: Re-enable currency check later
-        // $currency = get_woocommerce_currency();
-        // if ($currency !== 'HTG') {
-        //     unset($available_gateways['moncash']);
-        // }
-        
+
+        $currency = get_woocommerce_currency();
+        if ($currency !== 'HTG') {
+            unset($available_gateways['moncash']);
+        }
+
         return $available_gateways;
     }
 
