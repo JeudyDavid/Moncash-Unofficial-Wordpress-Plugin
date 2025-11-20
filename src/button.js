@@ -27,7 +27,6 @@
             }
         });
 
-        // Initial check on page load
         var selectedMethod = $('input[name="payment_method"]:checked').val();
         if (selectedMethod === 'moncash') {
             showMonCashInfo();
@@ -35,19 +34,12 @@
     }
 
     function showMonCashInfo() {
-        // Add any MonCash-specific UI elements or information
-        console.log('MonCash payment method selected');
-        
-        // You can add specific validations or UI changes here
-        // For example, show currency notice if not HTG
         if (typeof woocommerce_params !== 'undefined' && woocommerce_params.currency !== 'HTG') {
             showCurrencyNotice();
         }
     }
 
     function hideMonCashInfo() {
-        // Hide MonCash-specific UI elements
-        console.log('MonCash payment method deselected');
         hideCurrencyNotice();
     }
 

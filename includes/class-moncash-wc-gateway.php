@@ -438,7 +438,6 @@ class MonCash_WC_Gateway extends WC_Payment_Gateway
                 error_log('MonCash OAuth2 DEBUG: Order reference: ' . $order_reference);
                 
                 if ($order_reference) {
-                    // Extract order ID from reference (remove prefix)
                     $order_id = str_replace($this->invoice_prefix, '', $order_reference);
                     error_log('MonCash OAuth2 DEBUG: Extracted order ID: ' . $order_id);
                     

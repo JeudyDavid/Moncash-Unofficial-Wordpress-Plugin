@@ -5,7 +5,7 @@
 	Description:       Add MonCash payment gateway to your WooCommerce store and start accepting payments with Digicel MonCash.
 	Version:           2.0.0
 	Author:            David Jeudy
-	Author URI:        https://DavidJeudy.me/
+	Author URI:        https://djeudy.me/
 	License:           GPL-2.0+
 	License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
 	Text Domain:       moncash-woocommerce
@@ -47,9 +47,9 @@ class WC_MonCash_Payments
         }
     }
 
-    /**
-     * Initialize the plugin
-     */
+  
+    // Initialize the plugin
+     
     public function init()
     {
         // Check if WooCommerce is active
@@ -64,37 +64,25 @@ class WC_MonCash_Payments
         }
     }
 
-    /**
-     * WooCommerce missing notice
-     */
+    
+    // WooCommerce missing notice
     public function woocommerce_missing_notice()
     {
         echo '<div class="error"><p><strong>MonCash Payment Gateway</strong> requires WooCommerce to be installed and active.</p></div>';
     }
 
-    /**
-     * Plugin url.
-     *
-     * @return string
-     */
     public static function plugin_url()
     {
         return untrailingslashit(plugins_url('/', __FILE__));
     }
 
-    /**
-     * Plugin url.
-     *
-     * @return string
-     */
     public static function plugin_abspath()
     {
         return trailingslashit(plugin_dir_path(__FILE__));
     }
 
-    /**
-     * Add MonCash Gateway to WC
-     **/
+    
+    // Add MonCash Gateway to WC 
     public function moncash_wc_add_gateway($gateways)
     {
         if (class_exists('MonCash_WC_Gateway')) {
@@ -103,9 +91,8 @@ class WC_MonCash_Payments
         return $gateways;
     }
 
-    /**
-     * Add Settings link to the plugin entry in the plugins menu
-     **/
+    
+    // Add Settings link to the plugin entry in the plugins menu
     public static function moncash_wc_plugin_action_links($links)
     {
         $settings_link = array(
@@ -114,14 +101,9 @@ class WC_MonCash_Payments
         return array_merge($settings_link, $links);
     }
 
-    /**
-     * @param $available_gateways
-     * @return mixed
-     * Hide MonCash payment method if the currency is not HTG (Haitian Gourde)
-     */
+   
     public static function conditionally_hide_moncash_payment_gateways($available_gateways)
     {
-        // Not in backend (admin)
         if (is_admin()) {
             return $available_gateways;
         }
@@ -134,9 +116,6 @@ class WC_MonCash_Payments
         return $available_gateways;
     }
 
-    /**
-     * before woocommerce init
-     */
     function moncash_wc_before_init()
     {
         if (class_exists(\Automattic\WooCommerce\Utilities\FeaturesUtil::class)) {
@@ -144,9 +123,6 @@ class WC_MonCash_Payments
         }
     }
 
-    /**
-     * Registers WooCommerce Blocks integration.
-     */
     public static function woocommerce_gateway_moncash_woocommerce_block_support()
     {
         if (class_exists('Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType')) {

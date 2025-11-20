@@ -9,18 +9,11 @@ const defaultLabel = 'MonCash OAuth2';
 
 const label = decodeEntities(settings.title) || defaultLabel;
 
-/**
- * Content component
- */
+
 const Content = () => {
     return decodeEntities(settings.description || '');
 };
 
-/**
- * Label component
- *
- * @param {*} props Props from payment API.
- */
 const Label = (props) => {
     const { PaymentMethodLabel } = props.components;
     return <PaymentMethodLabel text={label} />;
@@ -42,7 +35,6 @@ const MonCashPaymentMethod = {
         showSaveOption: false,
     },
     paymentMethodId: 'moncash',
-    // Ensure proper nonce handling
     placeOrderButtonLabel: 'Proceed to MonCash',
 };
 
